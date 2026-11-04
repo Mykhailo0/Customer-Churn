@@ -1,6 +1,5 @@
 import pandas as pd
 
-
 def load_data(path: str) -> pd.DataFrame:
     return pd.read_csv(path)
 
@@ -11,28 +10,30 @@ def prepare_features(df: pd.DataFrame, target_column: str = "Churn"):
     # Цільова змінна
     y = df[target_column].copy()
 
-    # Ознаки
-    X = df.drop(columns=[target_column])
-
-    # Перетворення Churn:
-    # No -> 0
-    # Yes -> 1
+    # Перетворюємо Churn: No -> 0, Yes -> 1
     y = y.replace({
         "No": 0,
         "Yes": 1
     })
 
-    # Перевіряємо результат
     if y.isna().any():
-        raise ValueError("У колонці Churn є порожні або невідомі значення.")
+        raise ValueError(
+            "У колонці Churn є порожні або невідомі значення."
+        )
 
-    # Перетворюємо текстові колонки у числові
-    X = pd.get_dummies(X, drop_first=True)
-
-    # Заповнюємо пропущені значення
-    X = X.fillna(0)
-
-    # Перетворюємо цільову змінну у int
     y = y.astype(int)
+
+    # Видаляємо цільову змінну та ідентифікатор клієнта
+    X = df.drop(columns=[target_column])
+
+    if "customerID" in X.columns:
+        X = X.drop(columns=["customerID"])
+
+    # Перетворюємо TotalCharges на числовий тип
+    if "TotalCharges" in X.columns:
+        X["TotalCharges"] = pd.to_numeric(
+            X["TotalCharges"],
+            errors="coerce"
+        )
 
     return X, y
