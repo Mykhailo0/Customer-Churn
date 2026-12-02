@@ -1,0 +1,9 @@
+{
+  "data_version": "v1",
+  "model_type": "logistic_regression",
+  "accuracy": 0.7920511000709723,
+  "precision": 0.6336633663366337,
+  "recall": 0.5133689839572193,
+  "f1": 0.5672082717872969,
+  "roc_auc": 0.8347025239608361
+}

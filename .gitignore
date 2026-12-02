@@ -6,4 +6,9 @@ models/*.joblib
 .DS_Store
 .env
 .DS_Store# created by virtualenv automatically
-*
+.idea/
+.pytest_cache/
+mlruns/
+mlartifacts/
+mlflow.db
+mlflow.db-*
